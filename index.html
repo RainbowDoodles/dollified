@@ -1,0 +1,2022 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollified ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6EB4;
+    --hot-pink: #FF2D9B;
+    --lavender: #C9B8FF;
+    --mint: #7FFFD4;
+    --yellow: #FFE066;
+    --peach: #FFB347;
+    --sky: #87CEEB;
+    --bg: #FFF0F8;
+    --card: #FFFFFF;
+    --text: #3D1A5E;
+    --shadow: 0 8px 32px rgba(255,110,180,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- ANIMATED BG ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 10% 20%, #FFD6EC 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, #D6EAFF 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, #FFF8E7 0%, transparent 70%);
+    z-index: -1;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    text-align: center;
+    padding: 24px 16px 16px;
+    position: relative;
+  }
+  .logo {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    background: linear-gradient(135deg, #FF2D9B, #A855F7, #FF6EB4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(2px 4px 0px #FFB6DA);
+    display: inline-block;
+  }
+  .tagline {
+    font-size: 1rem;
+    color: #A066C8;
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ---- NAV TABS ---- */
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: white;
+    border: 2.5px solid #E8B4D8;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #A066C8;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: #FFE6F5; transform: translateY(-2px); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #FF6EB4, #C084FC);
+    border-color: transparent;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255,110,180,0.4);
+  }
+
+  /* ---- MAIN LAYOUT ---- */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+  @media(max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+  }
+
+  /* ---- DOLL STAGE ---- */
+  .doll-stage {
+    background: white;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 520px;
+    position: relative;
+    border: 3px solid #FFD6EC;
+  }
+  .stage-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #C084FC;
+    margin-bottom: 16px;
+  }
+
+  .dolls-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 16px 0;
+  }
+
+  /* ---- SVG DOLL ---- */
+  .doll-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .doll-wrap:hover { transform: scale(1.05) translateY(-4px); }
+  .doll-wrap.selected .doll-svg-container {
+    filter: drop-shadow(0 0 12px #FF6EB4);
+  }
+  .doll-wrap.selected::after {
+    content: '✨';
+    position: absolute;
+    top: -20px;
+    font-size: 1.4rem;
+    animation: sparkle 1s infinite alternate;
+  }
+  @keyframes sparkle {
+    from { transform: scale(1) rotate(-10deg); }
+    to { transform: scale(1.3) rotate(10deg); }
+  }
+  .doll-svg-container svg {
+    width: 90px;
+    height: 180px;
+  }
+  .doll-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #A066C8;
+    margin-top: 6px;
+  }
+
+  /* ---- SELECTED DOLL BIG VIEW ---- */
+  .selected-doll-area {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .selected-doll-area.show { display: flex; }
+  .selected-doll-area svg { width: 160px; height: 320px; }
+  .doll-name-input {
+    margin-top: 12px;
+    border: 2.5px solid #E8B4D8;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    background: #FFF5FB;
+    outline: none;
+    width: 180px;
+  }
+  .doll-name-input:focus { border-color: #FF6EB4; }
+
+  /* ---- PANEL ---- */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .panel-card {
+    background: white;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 18px;
+    border: 2.5px solid #FFD6EC;
+  }
+  .panel-card h3 {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #C084FC;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ---- SKIN COLORS ---- */
+  .skin-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .skin-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .skin-btn:hover { transform: scale(1.15); }
+  .skin-btn.selected { border-color: #FF6EB4; box-shadow: 0 0 0 3px white, 0 0 0 6px #FF6EB4; }
+
+  /* ---- CLOTHING GRID ---- */
+  .clothing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .cloth-item {
+    background: #FFF0F8;
+    border: 2.5px solid #FFD6EC;
+    border-radius: 14px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .cloth-item span {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #A066C8;
+  }
+  .cloth-item:hover { background: #FFE6F5; transform: scale(1.05); border-color: #FF6EB4; }
+  .cloth-item.selected { background: linear-gradient(135deg, #FF6EB4, #C084FC); border-color: transparent; }
+  .cloth-item.selected span { color: white; }
+
+  /* ---- COLOR PICKER ---- */
+  .color-grid {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .color-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2.5px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .color-dot:hover { transform: scale(1.2); }
+  .color-dot.selected { border-color: #333; box-shadow: 0 0 0 2px white, 0 0 0 4px #333; }
+  .color-search {
+    width: 100%;
+    border: 2.5px solid #E8B4D8;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    outline: none;
+    background: #FFF5FB;
+    color: var(--text);
+    margin-top: 8px;
+  }
+  .color-search:focus { border-color: #FF6EB4; }
+  .color-shades {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    min-height: 36px;
+  }
+  .shade-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .shade-dot:hover { transform: scale(1.18); border-color: #333; }
+
+  /* ---- HOT YELLOW GALLERY ---- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .gallery-card {
+    background: linear-gradient(135deg, #FFF0F8, #F0E6FF);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid #FFD6EC;
+    transition: all 0.2s;
+  }
+  .gallery-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255,110,180,0.2); }
+  .gallery-doll { font-size: 2.5rem; margin-bottom: 4px; }
+  .gallery-name { font-size: 0.7rem; font-weight: 800; color: #A066C8; }
+  .gallery-likes { font-size: 0.65rem; color: #FF6EB4; margin-top: 2px; }
+
+  /* ---- HAIR SECTION ---- */
+  .hair-styles {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hair-btn {
+    background: #FFF0F8;
+    border: 2.5px solid #FFD6EC;
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .hair-btn span { font-size: 0.6rem; font-weight: 700; color: #A066C8; }
+  .hair-btn:hover, .hair-btn.selected { background: linear-gradient(135deg, #FF6EB4, #C084FC); border-color: transparent; }
+  .hair-btn.selected span { color: white; }
+
+  /* ---- MAKEUP SECTION ---- */
+  .makeup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .makeup-item {
+    background: #FFF0F8;
+    border: 2px solid #FFD6EC;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.1rem;
+  }
+  .makeup-item p { font-size: 0.58rem; font-weight: 700; color: #A066C8; margin-top: 2px; }
+  .makeup-item:hover { background: #FFE6F5; border-color: #FF6EB4; }
+  .makeup-item.active { background: linear-gradient(135deg, #FF6EB4, #C084FC); border-color: transparent; }
+  .makeup-item.active p { color: white; }
+
+  /* ---- ROOMS ---- */
+  .room-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .room-tab {
+    background: #FFF0F8;
+    border: 2px solid #FFD6EC;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #A066C8;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .room-tab.active {
+    background: linear-gradient(135deg, #FF6EB4, #C084FC);
+    border-color: transparent;
+    color: white;
+  }
+  .room-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .room-item {
+    background: #FFF0F8;
+    border: 2px solid #FFD6EC;
+    border-radius: 12px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 1.3rem;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .room-item p { font-size: 0.55rem; font-weight: 700; color: #A066C8; }
+  .room-item:hover { background: #FFE6F5; transform: scale(1.05); }
+
+  /* ---- PETS SECTION ---- */
+  .pets-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pet-btn {
+    background: #FFF0F8;
+    border: 2.5px solid #FFD6EC;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .pet-btn span { font-size: 0.6rem; font-weight: 700; color: #A066C8; }
+  .pet-btn:hover, .pet-btn.selected { background: linear-gradient(135deg, #7FFFD4, #87CEEB); border-color: transparent; }
+
+  /* ---- INSPIRATION ---- */
+  .inspiration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .inspo-card {
+    background: linear-gradient(135deg, #FFF8E7, #FFF0F8);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    border: 2px solid #FFE4B5;
+    transition: all 0.2s;
+  }
+  .inspo-card:hover { transform: scale(1.03); box-shadow: 0 6px 18px rgba(255,179,71,0.2); }
+  .inspo-emoji { font-size: 2rem; }
+  .inspo-name { font-size: 0.7rem; font-weight: 800; color: #B07D1A; margin-top: 4px; }
+  .inspo-desc { font-size: 0.6rem; color: #C8A06A; margin-top: 2px; }
+
+  /* ---- SAVE / SHARE BTN ---- */
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF6EB4, #C084FC);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(255,110,180,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,110,180,0.5); }
+  .btn-secondary {
+    background: white;
+    color: #A066C8;
+    border: 2.5px solid #E8B4D8;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: #FFE6F5; transform: translateY(-2px); }
+
+  /* ---- SECTION PANELS ---- */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ---- HOT YELLOW BADGE ---- */
+  .hot-badge {
+    background: linear-gradient(135deg, #FFE066, #FFB347);
+    color: #7A4E00;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    margin-left: auto;
+  }
+
+  /* ---- TOAST ---- */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, #FF6EB4, #C084FC);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 30px rgba(255,110,180,0.4);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 9999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ---- CREATION DETAIL MODAL ---- */
+  #creationModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61,26,94,0.55);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .creation-modal-inner {
+    background: white;
+    border-radius: 32px;
+    padding: 0;
+    max-width: 520px;
+    width: 100%;
+    border: 3px solid #FFD6EC;
+    box-shadow: 0 24px 80px rgba(255,110,180,0.35);
+    overflow: hidden;
+    animation: modalPop 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  @keyframes modalPop {
+    from { transform: scale(0.7) translateY(40px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .creation-modal-header {
+    background: linear-gradient(135deg, #FF6EB4, #C084FC);
+    padding: 20px 24px 16px;
+    position: relative;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .creation-modal-header .close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: rgba(255,255,255,0.25);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: white;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .creation-modal-header .close-btn:hover { background: rgba(255,255,255,0.4); }
+  .creation-modal-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.6rem;
+    color: white;
+    margin-bottom: 2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .creation-modal-date {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 700;
+  }
+  .creation-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .creation-doll-display {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .creation-doll-display svg {
+    width: 140px;
+    height: 280px;
+    filter: drop-shadow(0 8px 24px rgba(255,110,180,0.25));
+  }
+  .creation-details {
+    flex: 1;
+    min-width: 0;
+  }
+  .creation-detail-row {
+    background: #FFF0F8;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 2px solid #FFD6EC;
+  }
+  .creation-detail-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #C084FC;
+    margin-bottom: 4px;
+  }
+  .creation-detail-value {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #3D1A5E;
+    word-break: break-word;
+  }
+  .creation-modal-footer {
+    padding: 16px 24px 20px;
+    display: flex;
+    gap: 10px;
+    border-top: 2px solid #FFD6EC;
+    flex-shrink: 0;
+  }
+  .color-swatch-display {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #FFD6EC;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  /* ---- EMOJI PICKER ---- */
+  .emoji-opt {
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 12px;
+    border: 2.5px solid transparent;
+    transition: all 0.15s;
+    display: inline-block;
+  }
+  .emoji-opt:hover { background: #FFE6F5; transform: scale(1.15); }
+  .emoji-opt.selected { border-color: #FF6EB4; background: #FFF0F8; transform: scale(1.15); }
+
+  /* ---- GALLERY CARD DELETE ---- */
+  .gallery-card { position: relative; }
+  .gallery-delete {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.65rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #FF3333;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .gallery-card:hover .gallery-delete { display: flex; }
+  .gallery-love-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #FF6EB4;
+    font-family: 'Nunito', sans-serif;
+    padding: 2px 0;
+    transition: transform 0.15s;
+  }
+  .gallery-love-btn:hover { transform: scale(1.2); }
+
+  @keyframes petBob {
+    from { transform: translateY(0) rotate(-3deg); }
+    to   { transform: translateY(-6px) rotate(3deg); }
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FFF0F8; }
+  ::-webkit-scrollbar-thumb { background: #FFB4D8; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">dollified ✨</div>
+  <div class="tagline">Create • Style • Play • Share</div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchSection('creator')">🎨 Creator</button>
+  <button class="tab-btn" onclick="switchSection('wardrobe')">👗 Wardrobe</button>
+  <button class="tab-btn" onclick="switchSection('beauty')">💄 Beauty</button>
+  <button class="tab-btn" onclick="switchSection('house')">🏠 House</button>
+  <button class="tab-btn" onclick="switchSection('pets')">🐾 Pets</button>
+  <button class="tab-btn" onclick="switchSection('gallery')">🔥 Hot Yellow</button>
+  <button class="tab-btn" onclick="switchSection('inspo')">💡 Inspiration</button>
+</nav>
+
+<!-- ============ CREATOR SECTION ============ -->
+<div class="section active" id="section-creator">
+  <div class="main-layout">
+    <!-- LEFT: DOLL STAGE -->
+    <div class="doll-stage">
+      <div class="stage-title">✨ Pick your doll & customize!</div>
+
+      <!-- 5 DOLLS ROW -->
+      <div class="dolls-row" id="dollsRow">
+        <!-- Doll 1 -->
+        <div class="doll-wrap" onclick="selectDoll(0)" id="doll-0">
+          <div class="doll-svg-container" id="dollsvg-0">
+            <svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hair -->
+              <ellipse cx="45" cy="28" rx="22" ry="26" fill="#3D1A0A"/>
+              <!-- Head -->
+              <ellipse cx="45" cy="35" rx="18" ry="20" fill="#F5CBA7"/>
+              <!-- Hair bangs -->
+              <ellipse cx="45" cy="16" rx="20" ry="8" fill="#3D1A0A"/>
+              <!-- Eyes -->
+              <circle cx="38" cy="33" r="3" fill="#2C1810"/>
+              <circle cx="52" cy="33" r="3" fill="#2C1810"/>
+              <circle cx="39" cy="32" r="1" fill="white"/>
+              <circle cx="53" cy="32" r="1" fill="white"/>
+              <!-- Nose -->
+              <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#D4956A"/>
+              <!-- Mouth -->
+              <path d="M40 44 Q45 48 50 44" stroke="#C97B5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Neck -->
+              <rect x="40" y="53" width="10" height="10" rx="3" fill="#F5CBA7"/>
+              <!-- Body/Shirt -->
+              <rect x="25" y="62" width="40" height="45" rx="8" fill="#FF6EB4"/>
+              <!-- Arms -->
+              <rect x="10" y="63" width="16" height="35" rx="8" fill="#FF6EB4"/>
+              <rect x="64" y="63" width="16" height="35" rx="8" fill="#FF6EB4"/>
+              <!-- Hands -->
+              <ellipse cx="18" cy="100" rx="8" ry="7" fill="#F5CBA7"/>
+              <ellipse cx="72" cy="100" rx="8" ry="7" fill="#F5CBA7"/>
+              <!-- Legs/Pants -->
+              <rect x="28" y="105" width="15" height="55" rx="8" fill="#6B48C5"/>
+              <rect x="47" y="105" width="15" height="55" rx="8" fill="#6B48C5"/>
+              <!-- Shoes -->
+              <ellipse cx="35" cy="161" rx="10" ry="7" fill="#2C1810"/>
+              <ellipse cx="55" cy="161" rx="10" ry="7" fill="#2C1810"/>
+            </svg>
+          </div>
+          <div class="doll-label">Doll 1</div>
+        </div>
+
+        <!-- Doll 2 -->
+        <div class="doll-wrap" onclick="selectDoll(1)" id="doll-1">
+          <div class="doll-svg-container" id="dollsvg-1">
+            <svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="45" cy="28" rx="22" ry="20" fill="#8B4513"/>
+              <!-- Curly hair side puffs -->
+              <ellipse cx="22" cy="30" rx="10" ry="12" fill="#8B4513"/>
+              <ellipse cx="68" cy="30" rx="10" ry="12" fill="#8B4513"/>
+              <ellipse cx="45" cy="35" rx="18" ry="20" fill="#C68642"/>
+              <ellipse cx="45" cy="18" rx="18" ry="8" fill="#8B4513"/>
+              <circle cx="38" cy="33" r="3" fill="#2C1810"/>
+              <circle cx="52" cy="33" r="3" fill="#2C1810"/>
+              <circle cx="39" cy="32" r="1" fill="white"/>
+              <circle cx="53" cy="32" r="1" fill="white"/>
+              <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#A0522D"/>
+              <path d="M40 44 Q45 48 50 44" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <rect x="40" y="53" width="10" height="10" rx="3" fill="#C68642"/>
+              <rect x="25" y="62" width="40" height="45" rx="8" fill="#7FFFD4"/>
+              <rect x="10" y="63" width="16" height="35" rx="8" fill="#7FFFD4"/>
+              <rect x="64" y="63" width="16" height="35" rx="8" fill="#7FFFD4"/>
+              <ellipse cx="18" cy="100" rx="8" ry="7" fill="#C68642"/>
+              <ellipse cx="72" cy="100" rx="8" ry="7" fill="#C68642"/>
+              <rect x="28" y="105" width="15" height="55" rx="8" fill="#FF2D9B"/>
+              <rect x="47" y="105" width="15" height="55" rx="8" fill="#FF2D9B"/>
+              <ellipse cx="35" cy="161" rx="10" ry="7" fill="#8B4513"/>
+              <ellipse cx="55" cy="161" rx="10" ry="7" fill="#8B4513"/>
+            </svg>
+          </div>
+          <div class="doll-label">Doll 2</div>
+        </div>
+
+        <!-- Doll 3 -->
+        <div class="doll-wrap" onclick="selectDoll(2)" id="doll-2">
+          <div class="doll-svg-container" id="dollsvg-2">
+            <svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+              <!-- Long straight hair -->
+              <rect x="22" y="15" width="46" height="90" rx="6" fill="#FFD700"/>
+              <ellipse cx="45" cy="35" rx="18" ry="20" fill="#FFDAB9"/>
+              <rect x="22" y="12" width="46" height="15" rx="6" fill="#FFD700"/>
+              <circle cx="38" cy="33" r="3" fill="#4A90D9"/>
+              <circle cx="52" cy="33" r="3" fill="#4A90D9"/>
+              <circle cx="39" cy="32" r="1" fill="white"/>
+              <circle cx="53" cy="32" r="1" fill="white"/>
+              <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#D4956A"/>
+              <path d="M40 44 Q45 48 50 44" stroke="#C97B5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <rect x="40" y="53" width="10" height="10" rx="3" fill="#FFDAB9"/>
+              <!-- Dress -->
+              <path d="M25 62 L65 62 L72 120 L18 120 Z" fill="#C084FC"/>
+              <rect x="10" y="63" width="16" height="30" rx="8" fill="#FFDAB9"/>
+              <rect x="64" y="63" width="16" height="30" rx="8" fill="#FFDAB9"/>
+              <ellipse cx="18" cy="95" rx="8" ry="7" fill="#FFDAB9"/>
+              <ellipse cx="72" cy="95" rx="8" ry="7" fill="#FFDAB9"/>
+              <rect x="28" y="118" width="15" height="42" rx="8" fill="#FFDAB9"/>
+              <rect x="47" y="118" width="15" height="42" rx="8" fill="#FFDAB9"/>
+              <ellipse cx="35" cy="161" rx="10" ry="7" fill="#FF6EB4"/>
+              <ellipse cx="55" cy="161" rx="10" ry="7" fill="#FF6EB4"/>
+            </svg>
+          </div>
+          <div class="doll-label">Doll 3</div>
+        </div>
+
+        <!-- Doll 4 -->
+        <div class="doll-wrap" onclick="selectDoll(3)" id="doll-3">
+          <div class="doll-svg-container" id="dollsvg-3">
+            <svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+              <!-- Short spiky hair -->
+              <ellipse cx="45" cy="28" rx="20" ry="18" fill="#1A1A2E"/>
+              <path d="M28 22 L24 10 L30 20 L32 8 L36 19 L40 6 L44 18 L48 6 L52 19 L56 8 L60 20 L62 10 L58 22Z" fill="#1A1A2E"/>
+              <ellipse cx="45" cy="36" rx="18" ry="20" fill="#D2955A"/>
+              <circle cx="38" cy="34" r="3" fill="#1A1A2E"/>
+              <circle cx="52" cy="34" r="3" fill="#1A1A2E"/>
+              <circle cx="39" cy="33" r="1" fill="white"/>
+              <circle cx="53" cy="33" r="1" fill="white"/>
+              <ellipse cx="45" cy="40" rx="1.5" ry="1" fill="#A0724A"/>
+              <path d="M40 45 Q45 49 50 45" stroke="#A0724A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <rect x="40" y="54" width="10" height="10" rx="3" fill="#D2955A"/>
+              <!-- Jersey -->
+              <rect x="25" y="63" width="40" height="45" rx="8" fill="#FF3333"/>
+              <rect x="10" y="64" width="16" height="35" rx="8" fill="#FF3333"/>
+              <rect x="64" y="64" width="16" height="35" rx="8" fill="#FF3333"/>
+              <text x="39" y="90" font-size="12" font-weight="bold" fill="white">23</text>
+              <ellipse cx="18" cy="101" rx="8" ry="7" fill="#D2955A"/>
+              <ellipse cx="72" cy="101" rx="8" ry="7" fill="#D2955A"/>
+              <rect x="28" y="106" width="15" height="55" rx="8" fill="#1A1A2E"/>
+              <rect x="47" y="106" width="15" height="55" rx="8" fill="#1A1A2E"/>
+              <ellipse cx="35" cy="162" rx="10" ry="7" fill="#FF3333"/>
+              <ellipse cx="55" cy="162" rx="10" ry="7" fill="#FF3333"/>
+            </svg>
+          </div>
+          <div class="doll-label">Doll 4</div>
+        </div>
+
+        <!-- Doll 5 -->
+        <div class="doll-wrap" onclick="selectDoll(4)" id="doll-4">
+          <div class="doll-svg-container" id="dollsvg-4">
+            <svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bun hair -->
+              <ellipse cx="45" cy="35" rx="18" ry="20" fill="#F0D5BB"/>
+              <ellipse cx="45" cy="22" rx="16" ry="10" fill="#2C1810"/>
+              <ellipse cx="45" cy="14" rx="10" ry="10" fill="#2C1810"/>
+              <circle cx="38" cy="33" r="3" fill="#5C3A1E"/>
+              <circle cx="52" cy="33" r="3" fill="#5C3A1E"/>
+              <circle cx="39" cy="32" r="1" fill="white"/>
+              <circle cx="53" cy="32" r="1" fill="white"/>
+              <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#C49A6C"/>
+              <path d="M40 44 Q45 48 50 44" stroke="#C49A6C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <rect x="40" y="53" width="10" height="10" rx="3" fill="#F0D5BB"/>
+              <!-- Long shirt -->
+              <rect x="25" y="62" width="40" height="60" rx="8" fill="#87CEEB"/>
+              <rect x="10" y="63" width="16" height="40" rx="8" fill="#87CEEB"/>
+              <rect x="64" y="63" width="16" height="40" rx="8" fill="#87CEEB"/>
+              <ellipse cx="18" cy="105" rx="8" ry="7" fill="#F0D5BB"/>
+              <ellipse cx="72" cy="105" rx="8" ry="7" fill="#F0D5BB"/>
+              <rect x="28" y="120" width="15" height="42" rx="8" fill="#F0D5BB"/>
+              <rect x="47" y="120" width="15" height="42" rx="8" fill="#F0D5BB"/>
+              <ellipse cx="35" cy="163" rx="10" ry="7" fill="#FFE066"/>
+              <ellipse cx="55" cy="163" rx="10" ry="7" fill="#FFE066"/>
+            </svg>
+          </div>
+          <div class="doll-label">Doll 5</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem; color:#C084FC; font-weight:700; margin-top:8px;">👆 Tap a doll to customize them!</p>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="openShareModal()">🌟 Share to Hot Yellow</button>
+        <button class="btn-secondary" onclick="showToast('🎨 Outfit saved!')">💾 Save Outfit</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: QUICK CONTROLS -->
+    <div class="panel">
+
+      <!-- SKIN TONE -->
+      <div class="panel-card">
+        <h3>🎨 Skin Tone</h3>
+        <div class="skin-row">
+          <div class="skin-btn selected" style="background:#FDDBB4;" onclick="selectSkin(this, '#FDDBB4')"></div>
+          <div class="skin-btn" style="background:#F5CBA7;" onclick="selectSkin(this, '#F5CBA7')"></div>
+          <div class="skin-btn" style="background:#E8B88A;" onclick="selectSkin(this, '#E8B88A')"></div>
+          <div class="skin-btn" style="background:#D2955A;" onclick="selectSkin(this, '#D2955A')"></div>
+          <div class="skin-btn" style="background:#C68642;" onclick="selectSkin(this, '#C68642')"></div>
+          <div class="skin-btn" style="background:#A0724A;" onclick="selectSkin(this, '#A0724A')"></div>
+          <div class="skin-btn" style="background:#7D4E2D;" onclick="selectSkin(this, '#7D4E2D')"></div>
+          <div class="skin-btn" style="background:#4A2912;" onclick="selectSkin(this, '#4A2912')"></div>
+        </div>
+      </div>
+
+      <!-- QUICK CLOTHES -->
+      <div class="panel-card">
+        <h3>👗 Quick Style</h3>
+        <div class="clothing-grid">
+          <div class="cloth-item selected" onclick="toggleCloth(this)">👚<span>T-Shirt</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👗<span>Dress</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧥<span>Jacket</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👔<span>Shirt</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👖<span>Jeans</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🩲<span>Shorts</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧤<span>Gloves</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧣<span>Scarf</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👟<span>Sneakers</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👠<span>Heels</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧦<span>Socks</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👒<span>Hat</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🕶️<span>Glasses</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">💍<span>Ring</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👜<span>Bag</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">💎<span>Necklace</span></div>
+        </div>
+      </div>
+
+      <!-- COLOR PICKER -->
+      <div class="panel-card">
+        <h3>🌈 Color Picker</h3>
+        <div class="color-grid" id="colorGrid">
+          <div class="color-dot selected" style="background:#FF6EB4;" onclick="pickColor(this,'#FF6EB4')"></div>
+          <div class="color-dot" style="background:#FF2D9B;" onclick="pickColor(this,'#FF2D9B')"></div>
+          <div class="color-dot" style="background:#C084FC;" onclick="pickColor(this,'#C084FC')"></div>
+          <div class="color-dot" style="background:#60A5FA;" onclick="pickColor(this,'#60A5FA')"></div>
+          <div class="color-dot" style="background:#7FFFD4;" onclick="pickColor(this,'#7FFFD4')"></div>
+          <div class="color-dot" style="background:#FFE066;" onclick="pickColor(this,'#FFE066')"></div>
+          <div class="color-dot" style="background:#FFB347;" onclick="pickColor(this,'#FFB347')"></div>
+          <div class="color-dot" style="background:#FF3333;" onclick="pickColor(this,'#FF3333')"></div>
+          <div class="color-dot" style="background:#34D399;" onclick="pickColor(this,'#34D399')"></div>
+          <div class="color-dot" style="background:#F87171;" onclick="pickColor(this,'#F87171')"></div>
+          <div class="color-dot" style="background:#1A1A2E;" onclick="pickColor(this,'#1A1A2E')"></div>
+          <div class="color-dot" style="background:#FFFFFF;border:2px solid #ddd;" onclick="pickColor(this,'#FFFFFF')"></div>
+        </div>
+        <p style="font-size:0.65rem; color:#A066C8; font-weight:700; margin-bottom:4px;">💡 Double-tap a color for more shades!</p>
+        <div class="color-shades" id="shadesRow"></div>
+        <input class="color-search" id="colorSearch" type="text" placeholder="🔍 Search a color..." oninput="searchColor(this.value)"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WARDROBE SECTION ============ -->
+<div class="section" id="section-wardrobe">
+  <div class="main-layout">
+    <div class="doll-stage">
+      <div class="stage-title">👗 Design & Dress Up!</div>
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:12px; width:100%; padding:8px;">
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">👚<span>Long T-Shirt</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">👗<span>Maxi Dress</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🥻<span>Mini Dress</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🧥<span>Hoodie</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🥼<span>Coat</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🩳<span>Mini Skirt</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">👙<span>Crop Top</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🏀<span>Jersey</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🎽<span>Sporty Set</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">👘<span>Kimono</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">🧤<span>Mittens</span></div>
+        <div class="cloth-item" style="padding:16px;" onclick="toggleCloth(this)">👗<span>Ball Gown</span></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" onclick="showToast('✨ Outfit saved!')">✅ Apply Outfit</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-card">
+        <h3>👟 Shoes & Socks</h3>
+        <div class="clothing-grid">
+          <div class="cloth-item" onclick="toggleCloth(this)">👟<span>Sneakers</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👠<span>Stilettos</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👡<span>Sandals</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🥾<span>Boots</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🩴<span>Flip Flops</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🩰<span>Ballet</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧦<span>Ankle Sox</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧦<span>Knee Sox</span></div>
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3>💎 Accessories</h3>
+        <div class="clothing-grid">
+          <div class="cloth-item" onclick="toggleCloth(this)">💍<span>Ring</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">📿<span>Bracelet</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">💎<span>Necklace</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👂<span>Earrings</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">👜<span>Handbag</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🕶️<span>Sunglasses</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🧢<span>Cap</span></div>
+          <div class="cloth-item" onclick="toggleCloth(this)">🪭<span>Fan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BEAUTY SECTION ============ -->
+<div class="section" id="section-beauty">
+  <div class="main-layout">
+    <div class="doll-stage">
+      <div class="stage-title">💄 Hair & Makeup Studio</div>
+      <h3 style="font-size:0.85rem; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:#C084FC; margin-bottom:14px;">💇 Hairstyles</h3>
+      <div class="hair-styles" style="justify-content:center; max-width:480px;">
+        <div class="hair-btn selected" onclick="selectHair(this)">💇<span>Straight</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🌀<span>Curly</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🎀<span>Braids</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🪢<span>Braid Down</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🎋<span>Cornrows</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">⭕<span>Afro</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🔴<span>Bun</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🐴<span>Ponytail</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">💫<span>Pigtails</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">⚡<span>Spiky</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">🌊<span>Wavy Bob</span></div>
+        <div class="hair-btn" onclick="selectHair(this)">✨<span>Locs</span></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" onclick="showToast('💄 Look applied!')">✅ Apply Look</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-card">
+        <h3>💄 Makeup</h3>
+        <div class="makeup-grid">
+          <div class="makeup-item" onclick="toggleMakeup(this)">💄<p>Lipstick</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">✨<p>Shimmer</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">👁️<p>Eyeshadow</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">⬛<p>Eyeliner</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">👄<p>Lip Gloss</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">🌸<span>Blush</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">🌟<p>Highlight</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">🦋<p>Lashes</p></div>
+          <div class="makeup-item" onclick="toggleMakeup(this)">🎭<p>Bold Brows</p></div>
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3>🎨 Hair Color</h3>
+        <div class="color-grid">
+          <div class="color-dot" style="background:#2C1810;" onclick="pickColor(this,'#2C1810')"></div>
+          <div class="color-dot" style="background:#8B4513;" onclick="pickColor(this,'#8B4513')"></div>
+          <div class="color-dot" style="background:#FFD700;" onclick="pickColor(this,'#FFD700')"></div>
+          <div class="color-dot" style="background:#FF6EB4;" onclick="pickColor(this,'#FF6EB4')"></div>
+          <div class="color-dot" style="background:#C084FC;" onclick="pickColor(this,'#C084FC')"></div>
+          <div class="color-dot" style="background:#60A5FA;" onclick="pickColor(this,'#60A5FA')"></div>
+          <div class="color-dot" style="background:#FF3333;" onclick="pickColor(this,'#FF3333')"></div>
+          <div class="color-dot" style="background:#7FFFD4;" onclick="pickColor(this,'#7FFFD4')"></div>
+          <div class="color-dot" style="background:#1A1A2E;" onclick="pickColor(this,'#1A1A2E')"></div>
+          <div class="color-dot" style="background:#FFFFFF;border:2px solid #ddd;" onclick="pickColor(this,'#FFFFFF')"></div>
+          <div class="color-dot" style="background:linear-gradient(135deg,#FF6EB4,#7FFFD4);" onclick="showToast('🌈 Rainbow hair activated!')"></div>
+          <div class="color-dot" style="background:linear-gradient(135deg,#FFD700,#FF6EB4);" onclick="showToast('✨ Balayage applied!')"></div>
+        </div>
+        <input class="color-search" type="text" placeholder="🔍 Search hair color..." oninput="searchColor(this.value)"/>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOUSE SECTION ============ -->
+<div class="section" id="section-house">
+  <div class="main-layout">
+    <div class="doll-stage">
+      <div class="stage-title">🏠 Design your doll's home!</div>
+      <div class="room-tabs" style="justify-content:center;">
+        <div class="room-tab active" onclick="switchRoom(this,'bedroom')">🛏️ Bedroom</div>
+        <div class="room-tab" onclick="switchRoom(this,'dressing')">👗 Dressing Room</div>
+        <div class="room-tab" onclick="switchRoom(this,'garden')">🌸 Garden</div>
+        <div class="room-tab" onclick="switchRoom(this,'kitchen')">🍳 Kitchen</div>
+        <div class="room-tab" onclick="switchRoom(this,'living')">🛋️ Living</div>
+      </div>
+
+      <div id="room-bedroom" class="room-content">
+        <div class="room-item" onclick="placeFurniture('🛏️','Bed')">🛏️<p>Bed</p></div>
+        <div class="room-item" onclick="placeFurniture('🪞','Mirror')">🪞<p>Mirror</p></div>
+        <div class="room-item" onclick="placeFurniture('🪴','Plant')">🪴<p>Plant</p></div>
+        <div class="room-item" onclick="placeFurniture('🕯️','Candle')">🕯️<p>Candle</p></div>
+        <div class="room-item" onclick="placeFurniture('📚','Bookshelf')">📚<p>Bookshelf</p></div>
+        <div class="room-item" onclick="placeFurniture('🪑','Chair')">🪑<p>Chair</p></div>
+        <div class="room-item" onclick="placeFurniture('🎀','Rug')">🎀<p>Rug</p></div>
+        <div class="room-item" onclick="placeFurniture('🖼️','Art')">🖼️<p>Art</p></div>
+      </div>
+      <div id="room-dressing" class="room-content" style="display:none;">
+        <div class="room-item" onclick="placeFurniture('👗','Wardrobe')">👗<p>Wardrobe</p></div>
+        <div class="room-item" onclick="placeFurniture('💄','Vanity')">💄<p>Vanity</p></div>
+        <div class="room-item" onclick="placeFurniture('👠','Shoe Rack')">👠<p>Shoe Rack</p></div>
+        <div class="room-item" onclick="placeFurniture('💅','Nail Station')">💅<p>Nail Station</p></div>
+        <div class="room-item" onclick="placeFurniture('🪞','Full Mirror')">🪞<p>Full Mirror</p></div>
+        <div class="room-item" onclick="placeFurniture('💍','Jewelry Box')">💍<p>Jewelry Box</p></div>
+        <div class="room-item" onclick="placeFurniture('🛋️','Chaise')">🛋️<p>Chaise</p></div>
+        <div class="room-item" onclick="placeFurniture('🌸','Flowers')">🌸<p>Flowers</p></div>
+      </div>
+      <div id="room-garden" class="room-content" style="display:none;">
+        <div class="room-item" onclick="placeFurniture('🌸','Roses')">🌸<p>Roses</p></div>
+        <div class="room-item" onclick="placeFurniture('🌷','Tulips')">🌷<p>Tulips</p></div>
+        <div class="room-item" onclick="placeFurniture('🌻','Sunflower')">🌻<p>Sunflower</p></div>
+        <div class="room-item" onclick="placeFurniture('🌳','Tree')">🌳<p>Tree</p></div>
+        <div class="room-item" onclick="placeFurniture('⛲','Fountain')">⛲<p>Fountain</p></div>
+        <div class="room-item" onclick="placeFurniture('🪑','Bench')">🪑<p>Bench</p></div>
+        <div class="room-item" onclick="placeFurniture('🦋','Butterflies')">🦋<p>Butterflies</p></div>
+        <div class="room-item" onclick="placeFurniture('🌿','Hedge')">🌿<p>Hedge</p></div>
+      </div>
+      <div id="room-kitchen" class="room-content" style="display:none;">
+        <div class="room-item" onclick="placeFurniture('🍰','Cake')">🍰<p>Cake</p></div>
+        <div class="room-item" onclick="placeFurniture('🍳','Stove')">🍳<p>Stove</p></div>
+        <div class="room-item" onclick="placeFurniture('🧁','Cupcakes')">🧁<p>Cupcakes</p></div>
+        <div class="room-item" onclick="placeFurniture('☕','Coffee')">☕<p>Coffee</p></div>
+        <div class="room-item" onclick="placeFurniture('🍓','Fruit Bowl')">🍓<p>Fruit Bowl</p></div>
+        <div class="room-item" onclick="placeFurniture('🥂','Drinks')">🥂<p>Drinks</p></div>
+        <div class="room-item" onclick="placeFurniture('🪴','Herbs')">🪴<p>Herbs</p></div>
+        <div class="room-item" onclick="placeFurniture('🍭','Candy Jar')">🍭<p>Candy Jar</p></div>
+      </div>
+      <div id="room-living" class="room-content" style="display:none;">
+        <div class="room-item" onclick="placeFurniture('🛋️','Sofa')">🛋️<p>Sofa</p></div>
+        <div class="room-item" onclick="placeFurniture('📺','TV')">📺<p>TV</p></div>
+        <div class="room-item" onclick="placeFurniture('🎵','Speaker')">🎵<p>Speaker</p></div>
+        <div class="room-item" onclick="placeFurniture('🎮','Game Console')">🎮<p>Game Console</p></div>
+        <div class="room-item" onclick="placeFurniture('☕','Coffee Table')">☕<p>Coffee Table</p></div>
+        <div class="room-item" onclick="placeFurniture('🌿','Indoor Plant')">🌿<p>Indoor Plant</p></div>
+        <div class="room-item" onclick="placeFurniture('🕯️','Lamp')">🕯️<p>Lamp</p></div>
+        <div class="room-item" onclick="placeFurniture('🖼️','Gallery Wall')">🖼️<p>Gallery Wall</p></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="showToast('🏠 Room saved!')">💾 Save Room</button>
+        <button class="btn-secondary" onclick="showToast('🎨 Custom furniture mode!')">✏️ Create Custom</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-card">
+        <h3>🎨 Room Colors</h3>
+        <div class="color-grid">
+          <div class="color-dot" style="background:#FFE6F5;" onclick="pickColor(this,'#FFE6F5')"></div>
+          <div class="color-dot" style="background:#E6F0FF;" onclick="pickColor(this,'#E6F0FF')"></div>
+          <div class="color-dot" style="background:#E6FFE6;" onclick="pickColor(this,'#E6FFE6')"></div>
+          <div class="color-dot" style="background:#FFFBE6;" onclick="pickColor(this,'#FFFBE6')"></div>
+          <div class="color-dot" style="background:#F0E6FF;" onclick="pickColor(this,'#F0E6FF')"></div>
+          <div class="color-dot" style="background:#FFE6E6;" onclick="pickColor(this,'#FFE6E6')"></div>
+          <div class="color-dot" style="background:#1A1A2E;" onclick="pickColor(this,'#1A1A2E')"></div>
+          <div class="color-dot" style="background:#FFFFFF;border:2px solid #ddd;" onclick="pickColor(this,'#FFFFFF')"></div>
+        </div>
+        <input class="color-search" type="text" placeholder="🔍 Search room color..."/>
+      </div>
+      <div class="panel-card">
+        <h3>💡 Quick Tips</h3>
+        <p style="font-size:0.8rem; color:#A066C8; line-height:1.6;">
+          🌸 Visit the <b>Garden</b> to add flowers and outdoor furniture!<br><br>
+          💄 Head to the <b>Dressing Room</b> to build your perfect vanity setup!<br><br>
+          🛋️ Combine rooms to create your dream dollhouse!
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PETS SECTION ============ -->
+<div class="section" id="section-pets">
+  <div class="main-layout">
+    <div class="doll-stage">
+      <div class="stage-title">🐾 Pick & Style Your Pet!</div>
+      <div class="pets-row" style="justify-content:center; padding:20px 0;">
+        <div class="pet-btn selected" onclick="selectPet(this)">🐶<span>Dog</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🐱<span>Cat</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🐰<span>Bunny</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🦊<span>Fox</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🐻<span>Bear</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🦄<span>Unicorn</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🐸<span>Frog</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🦋<span>Butterfly</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🐼<span>Panda</span></div>
+        <div class="pet-btn" onclick="selectPet(this)">🦜<span>Parrot</span></div>
+      </div>
+      <h3 style="font-size:0.85rem; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:#C084FC; margin-bottom:14px;">🎀 Style Your Pet</h3>
+      <div class="clothing-grid" style="max-width:320px;">
+        <div class="cloth-item" onclick="toggleCloth(this)">🎀<span>Bow</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">👑<span>Crown</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">🧥<span>Jacket</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">💎<span>Collar</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">🕶️<span>Glasses</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">🎩<span>Top Hat</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">👟<span>Booties</span></div>
+        <div class="cloth-item" onclick="toggleCloth(this)">✨<span>Wings</span></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" onclick="showToast('🐾 Pet added to your doll!')">+ Add Pet to Doll</button>
+        <button class="btn-secondary" onclick="showToast('💾 Pet saved!')">💾 Save Pet</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-card">
+        <h3>🎨 Pet Color</h3>
+        <div class="color-grid">
+          <div class="color-dot" style="background:#FFD700;" onclick="pickColor(this,'#FFD700')"></div>
+          <div class="color-dot" style="background:#8B4513;" onclick="pickColor(this,'#8B4513')"></div>
+          <div class="color-dot" style="background:#FF6EB4;" onclick="pickColor(this,'#FF6EB4')"></div>
+          <div class="color-dot" style="background:#C084FC;" onclick="pickColor(this,'#C084FC')"></div>
+          <div class="color-dot" style="background:#7FFFD4;" onclick="pickColor(this,'#7FFFD4')"></div>
+          <div class="color-dot" style="background:#FFFFFF;border:2px solid #ddd;" onclick="pickColor(this,'#FFFFFF')"></div>
+          <div class="color-dot" style="background:#1A1A2E;" onclick="pickColor(this,'#1A1A2E')"></div>
+          <div class="color-dot" style="background:#FF3333;" onclick="pickColor(this,'#FF3333')"></div>
+        </div>
+        <input class="color-search" type="text" placeholder="🔍 Search pet color..."/>
+      </div>
+      <div class="panel-card">
+        <h3>🏠 Pet Home</h3>
+        <div class="clothing-grid">
+          <div class="cloth-item" onclick="showToast('🛖 Pet house added!')">🛖<span>Pet House</span></div>
+          <div class="cloth-item" onclick="showToast('🪹 Bed added!')">🛏️<span>Pet Bed</span></div>
+          <div class="cloth-item" onclick="showToast('🍖 Food bowl added!')">🍖<span>Food Bowl</span></div>
+          <div class="cloth-item" onclick="showToast('🎾 Toy added!')">🎾<span>Toy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOT YELLOW GALLERY ============ -->
+<div class="section" id="section-gallery">
+  <div style="max-width:960px; margin:0 auto; padding:0 16px 40px;">
+    <div class="panel-card" style="margin-bottom:20px;">
+      <h3>🔥 Hot Yellow <div class="hot-badge">Community</div></h3>
+      <p style="font-size:0.82rem; color:#A066C8; margin-bottom:16px;">All saved creations from the Dollified community! Share yours from the Creator tab ✨</p>
+
+      <!-- Sort bar -->
+      <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; align-items:center;">
+        <button class="room-tab active" id="sort-newest" onclick="sortGallery('newest')">🆕 Newest</button>
+        <button class="room-tab" id="sort-loves" onclick="sortGallery('loves')">❤️ Most Loved</button>
+        <button class="room-tab" id="sort-oldest" onclick="sortGallery('oldest')">📅 Oldest</button>
+        <span style="margin-left:auto; font-size:0.75rem; font-weight:700; color:#C084FC;" id="galleryCount">0 creations</span>
+      </div>
+
+      <!-- Loading state -->
+      <div id="galleryLoading" style="text-align:center; padding:40px; color:#C084FC; font-weight:700; font-size:0.9rem;">
+        ✨ Loading creations...
+      </div>
+
+      <!-- Empty state -->
+      <div id="galleryEmpty" style="display:none; text-align:center; padding:48px 20px;">
+        <div style="font-size:3rem; margin-bottom:12px;">🌟</div>
+        <div style="font-weight:800; color:#A066C8; font-size:1rem; margin-bottom:6px;">No creations yet!</div>
+        <div style="font-size:0.8rem; color:#C9B8FF;">Go to the Creator tab, style your doll, then hit <b>Share to Hot Yellow</b>!</div>
+      </div>
+
+      <!-- Gallery grid -->
+      <div class="gallery-grid" id="galleryGrid" style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INSPIRATION SECTION ============ -->
+<div class="section" id="section-inspo">
+  <div style="max-width:900px; margin:0 auto; padding:0 16px 40px;">
+    <div class="panel-card">
+      <h3>💡 Inspiration Gallery</h3>
+      <p style="font-size:0.82rem; color:#A066C8; margin-bottom:16px;">Get inspired! Tap any card to apply the theme to your doll ✨</p>
+      <div class="inspiration-grid" style="grid-template-columns: repeat(3,1fr);">
+        <div class="inspo-card" onclick="showToast('🌸 Y2K theme applied!')">
+          <div class="inspo-emoji">🌸</div>
+          <div class="inspo-name">Y2K Princess</div>
+          <div class="inspo-desc">Pink, butterflies, low rise</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🏀 Sporty theme applied!')">
+          <div class="inspo-emoji">🏀</div>
+          <div class="inspo-name">Sporty Spice</div>
+          <div class="inspo-desc">Jersey, sneakers, athletic</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🌙 Baddie theme applied!')">
+          <div class="inspo-emoji">🌙</div>
+          <div class="inspo-name">Night Baddie</div>
+          <div class="inspo-desc">Black, gold, sultry</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🌿 Cottagecore applied!')">
+          <div class="inspo-emoji">🌿</div>
+          <div class="inspo-name">Cottagecore</div>
+          <div class="inspo-desc">Floral, linen, dreamy</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🎮 E-Girl theme applied!')">
+          <div class="inspo-emoji">🎮</div>
+          <div class="inspo-name">E-Girl</div>
+          <div class="inspo-desc">Alt, chains, heart blush</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('👑 Royalcore applied!')">
+          <div class="inspo-emoji">👑</div>
+          <div class="inspo-name">Royalcore</div>
+          <div class="inspo-desc">Gowns, crowns, jewels</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🏄 Beachy applied!')">
+          <div class="inspo-emoji">🏄</div>
+          <div class="inspo-name">Beach Babe</div>
+          <div class="inspo-desc">Surf, sand, tropical</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🌈 Maximalist applied!')">
+          <div class="inspo-emoji">🌈</div>
+          <div class="inspo-name">Maximalist</div>
+          <div class="inspo-desc">Bold, clashing, extra</div>
+        </div>
+        <div class="inspo-card" onclick="showToast('🖤 Minimalist applied!')">
+          <div class="inspo-emoji">🖤</div>
+          <div class="inspo-name">Minimalist</div>
+          <div class="inspo-desc">Neutral, clean, simple</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATION DETAIL MODAL -->
+<div id="creationModal" onclick="closeCreationModal(event)">
+  <div class="creation-modal-inner">
+    <div class="creation-modal-header">
+      <button class="close-btn" onclick="document.getElementById('creationModal').style.display='none'">✕</button>
+      <div id="cmEmoji" style="font-size:3rem; margin-bottom:6px;">🌸</div>
+      <div class="creation-modal-title" id="cmName">My Doll</div>
+      <div class="creation-modal-date" id="cmDate">Today</div>
+    </div>
+    <div class="creation-modal-body" style="flex-direction:column; padding:20px; gap:16px;">
+      <!-- Full scene: doll + pet + house all together -->
+      <div id="cmSceneArea"><!-- Injected by JS --></div>
+      <!-- Details grid -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="creation-detail-row">
+          <div class="creation-detail-label">👗 Outfit</div>
+          <div class="creation-detail-value" id="cmOutfit">—</div>
+        </div>
+        <div class="creation-detail-row">
+          <div class="creation-detail-label">🎨 Color</div>
+          <div class="creation-detail-value" id="cmColor">—</div>
+        </div>
+        <div class="creation-detail-row">
+          <div class="creation-detail-label">🪆 Doll</div>
+          <div class="creation-detail-value" id="cmDollNum">—</div>
+        </div>
+        <div class="creation-detail-row">
+          <div class="creation-detail-label">❤️ Loves</div>
+          <div class="creation-detail-value" id="cmLoves">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="creation-modal-footer">
+      <button class="btn-primary" id="cmLoveBtn" style="flex:1;" onclick="loveFromModal()">❤️ Give Love</button>
+      <button class="btn-secondary" onclick="deleteFromModal()">🗑️ Delete</button>
+      <button class="btn-secondary" onclick="document.getElementById('creationModal').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="shareModal" style="display:none; position:fixed; inset:0; background:rgba(61,26,94,0.45); backdrop-filter:blur(6px); z-index:10000; align-items:center; justify-content:center;">
+  <div style="background:white; border-radius:28px; padding:32px 28px; max-width:380px; width:90%; border:3px solid #FFD6EC; box-shadow:0 20px 60px rgba(255,110,180,0.3); text-align:center; position:relative;">
+    <button onclick="closeShareModal()" style="position:absolute; top:14px; right:18px; background:none; border:none; font-size:1.4rem; cursor:pointer; color:#A066C8;">✕</button>
+    <div style="font-size:2.5rem; margin-bottom:8px;">🌟</div>
+    <div style="font-family:'Pacifico',cursive; font-size:1.5rem; background:linear-gradient(135deg,#FF2D9B,#C084FC); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:6px;">Share to Hot Yellow</div>
+    <p style="font-size:0.82rem; color:#A066C8; margin-bottom:20px;">Give your creation a name and share it with everyone! 🎀</p>
+
+    <input id="shareNameInput" type="text" placeholder="Name your doll creation..." maxlength="30"
+      style="width:100%; border:2.5px solid #E8B4D8; border-radius:999px; padding:10px 18px; font-family:'Nunito',sans-serif; font-size:0.95rem; font-weight:700; color:#3D1A5E; text-align:center; background:#FFF5FB; outline:none; margin-bottom:14px;"/>
+
+    <div style="font-size:0.78rem; font-weight:700; color:#C084FC; margin-bottom:10px;">Pick a look emoji for your card:</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:20px;" id="emojiPicker">
+      <span class="emoji-opt selected" onclick="selectEmoji(this,'🌸')">🌸</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'💄')">💄</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'👗')">👗</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🌟')">🌟</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🦋')">🦋</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🎀')">🎀</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'👑')">👑</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🏀')">🏀</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🌙')">🌙</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🌈')">🌈</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🍀')">🍀</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🔥')">🔥</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'💎')">💎</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🌺')">🌺</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'🐾')">🐾</span>
+      <span class="emoji-opt" onclick="selectEmoji(this,'✨')">✨</span>
+    </div>
+
+    <button class="btn-primary" style="width:100%; font-size:1rem;" onclick="saveToHotYellow()">🔥 Post to Hot Yellow!</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- STATE ----
+  let selectedDoll = -1;
+  let selectedColor = '#FF6EB4';
+  let selectedShareEmoji = '🌸';
+  let currentSortMode = 'newest';
+
+  const STORAGE_KEY = 'dollified-hotyellow';
+
+  const colorNameMap = {
+    pink: '#FF6EB4', red: '#FF3333', blue: '#60A5FA', purple: '#C084FC',
+    green: '#34D399', yellow: '#FFE066', orange: '#FFB347', mint: '#7FFFD4',
+    black: '#1A1A2E', white: '#FFFFFF', coral: '#F87171', teal: '#0D9488',
+    navy: '#1E3A8A', gold: '#FFD700', rose: '#FB7185', violet: '#8B5CF6',
+    brown: '#8B4513', grey: '#9CA3AF', gray: '#9CA3AF', lavender: '#C9B8FF',
+    magenta: '#E879F9', cyan: '#22D3EE', sky: '#87CEEB', lime: '#A3E635',
+    salmon: '#FA8072', crimson: '#DC143C', indigo: '#6366F1', amber: '#F59E0B'
+  };
+
+  const shadeMap = {
+    '#FF6EB4': ['#FFB3D9','#FF91C5','#FF6EB4','#FF4B9E','#E8007A','#B0005C'],
+    '#FF2D9B': ['#FFB3E0','#FF6DC0','#FF2D9B','#D4007E','#A0005F','#6B003E'],
+    '#C084FC': ['#EDD5FE','#D4AFFE','#C084FC','#A855F7','#7E22CE','#581C87'],
+    '#60A5FA': ['#BFDBFE','#93C5FD','#60A5FA','#3B82F6','#1D4ED8','#1E3A8A'],
+    '#7FFFD4': ['#CCFFF0','#A8F8E2','#7FFFD4','#4FD1B5','#0D9488','#065F55'],
+    '#FFE066': ['#FFFBCC','#FFF099','#FFE066','#FFD000','#C9A200','#8A6E00'],
+    '#FFB347': ['#FFE0B3','#FFC878','#FFB347','#FF9500','#C27100','#7A4700'],
+    '#FF3333': ['#FFBBBB','#FF7777','#FF3333','#D40000','#A00000','#6B0000'],
+  };
+
+  // =====================
+  // STORAGE HELPERS
+  // =====================
+  async function loadCreations() {
+    try {
+      const result = await window.storage.get(STORAGE_KEY, true);
+      return result ? JSON.parse(result.value) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  async function saveCreations(creations) {
+    try {
+      await window.storage.set(STORAGE_KEY, JSON.stringify(creations), true);
+    } catch (e) {
+      console.error('Save failed', e);
+    }
+  }
+
+  // =====================
+  // DOLL SVG TEMPLATES
+  // =====================
+  const DOLL_SVGS = [
+    // Doll 1 — straight dark hair, pink shirt, purple pants
+    `<svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="28" rx="22" ry="26" fill="#3D1A0A"/>
+      <ellipse cx="45" cy="35" rx="18" ry="20" fill="#F5CBA7"/>
+      <ellipse cx="45" cy="16" rx="20" ry="8" fill="#3D1A0A"/>
+      <circle cx="38" cy="33" r="3" fill="#2C1810"/><circle cx="52" cy="33" r="3" fill="#2C1810"/>
+      <circle cx="39" cy="32" r="1" fill="white"/><circle cx="53" cy="32" r="1" fill="white"/>
+      <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#D4956A"/>
+      <path d="M40 44 Q45 48 50 44" stroke="#C97B5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="53" width="10" height="10" rx="3" fill="#F5CBA7"/>
+      <rect x="25" y="62" width="40" height="45" rx="8" fill="#FF6EB4"/>
+      <rect x="10" y="63" width="16" height="35" rx="8" fill="#FF6EB4"/>
+      <rect x="64" y="63" width="16" height="35" rx="8" fill="#FF6EB4"/>
+      <ellipse cx="18" cy="100" rx="8" ry="7" fill="#F5CBA7"/><ellipse cx="72" cy="100" rx="8" ry="7" fill="#F5CBA7"/>
+      <rect x="28" y="105" width="15" height="55" rx="8" fill="#6B48C5"/>
+      <rect x="47" y="105" width="15" height="55" rx="8" fill="#6B48C5"/>
+      <ellipse cx="35" cy="161" rx="10" ry="7" fill="#2C1810"/><ellipse cx="55" cy="161" rx="10" ry="7" fill="#2C1810"/>
+    </svg>`,
+    // Doll 2 — curly afro puffs, mint top, hot pink pants
+    `<svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="28" rx="22" ry="20" fill="#8B4513"/>
+      <ellipse cx="22" cy="30" rx="10" ry="12" fill="#8B4513"/>
+      <ellipse cx="68" cy="30" rx="10" ry="12" fill="#8B4513"/>
+      <ellipse cx="45" cy="35" rx="18" ry="20" fill="#C68642"/>
+      <ellipse cx="45" cy="18" rx="18" ry="8" fill="#8B4513"/>
+      <circle cx="38" cy="33" r="3" fill="#2C1810"/><circle cx="52" cy="33" r="3" fill="#2C1810"/>
+      <circle cx="39" cy="32" r="1" fill="white"/><circle cx="53" cy="32" r="1" fill="white"/>
+      <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#A0522D"/>
+      <path d="M40 44 Q45 48 50 44" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="53" width="10" height="10" rx="3" fill="#C68642"/>
+      <rect x="25" y="62" width="40" height="45" rx="8" fill="#7FFFD4"/>
+      <rect x="10" y="63" width="16" height="35" rx="8" fill="#7FFFD4"/>
+      <rect x="64" y="63" width="16" height="35" rx="8" fill="#7FFFD4"/>
+      <ellipse cx="18" cy="100" rx="8" ry="7" fill="#C68642"/><ellipse cx="72" cy="100" rx="8" ry="7" fill="#C68642"/>
+      <rect x="28" y="105" width="15" height="55" rx="8" fill="#FF2D9B"/>
+      <rect x="47" y="105" width="15" height="55" rx="8" fill="#FF2D9B"/>
+      <ellipse cx="35" cy="161" rx="10" ry="7" fill="#8B4513"/><ellipse cx="55" cy="161" rx="10" ry="7" fill="#8B4513"/>
+    </svg>`,
+    // Doll 3 — long blonde hair, purple dress
+    `<svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="22" y="15" width="46" height="90" rx="6" fill="#FFD700"/>
+      <ellipse cx="45" cy="35" rx="18" ry="20" fill="#FFDAB9"/>
+      <rect x="22" y="12" width="46" height="15" rx="6" fill="#FFD700"/>
+      <circle cx="38" cy="33" r="3" fill="#4A90D9"/><circle cx="52" cy="33" r="3" fill="#4A90D9"/>
+      <circle cx="39" cy="32" r="1" fill="white"/><circle cx="53" cy="32" r="1" fill="white"/>
+      <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#D4956A"/>
+      <path d="M40 44 Q45 48 50 44" stroke="#C97B5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="53" width="10" height="10" rx="3" fill="#FFDAB9"/>
+      <path d="M25 62 L65 62 L72 120 L18 120 Z" fill="#C084FC"/>
+      <rect x="10" y="63" width="16" height="30" rx="8" fill="#FFDAB9"/>
+      <rect x="64" y="63" width="16" height="30" rx="8" fill="#FFDAB9"/>
+      <ellipse cx="18" cy="95" rx="8" ry="7" fill="#FFDAB9"/><ellipse cx="72" cy="95" rx="8" ry="7" fill="#FFDAB9"/>
+      <rect x="28" y="118" width="15" height="42" rx="8" fill="#FFDAB9"/>
+      <rect x="47" y="118" width="15" height="42" rx="8" fill="#FFDAB9"/>
+      <ellipse cx="35" cy="161" rx="10" ry="7" fill="#FF6EB4"/><ellipse cx="55" cy="161" rx="10" ry="7" fill="#FF6EB4"/>
+    </svg>`,
+    // Doll 4 — spiky dark hair, red jersey
+    `<svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="28" rx="20" ry="18" fill="#1A1A2E"/>
+      <path d="M28 22 L24 10 L30 20 L32 8 L36 19 L40 6 L44 18 L48 6 L52 19 L56 8 L60 20 L62 10 L58 22Z" fill="#1A1A2E"/>
+      <ellipse cx="45" cy="36" rx="18" ry="20" fill="#D2955A"/>
+      <circle cx="38" cy="34" r="3" fill="#1A1A2E"/><circle cx="52" cy="34" r="3" fill="#1A1A2E"/>
+      <circle cx="39" cy="33" r="1" fill="white"/><circle cx="53" cy="33" r="1" fill="white"/>
+      <ellipse cx="45" cy="40" rx="1.5" ry="1" fill="#A0724A"/>
+      <path d="M40 45 Q45 49 50 45" stroke="#A0724A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="54" width="10" height="10" rx="3" fill="#D2955A"/>
+      <rect x="25" y="63" width="40" height="45" rx="8" fill="#FF3333"/>
+      <rect x="10" y="64" width="16" height="35" rx="8" fill="#FF3333"/>
+      <rect x="64" y="64" width="16" height="35" rx="8" fill="#FF3333"/>
+      <text x="39" y="90" font-size="12" font-weight="bold" fill="white">23</text>
+      <ellipse cx="18" cy="101" rx="8" ry="7" fill="#D2955A"/><ellipse cx="72" cy="101" rx="8" ry="7" fill="#D2955A"/>
+      <rect x="28" y="106" width="15" height="55" rx="8" fill="#1A1A2E"/>
+      <rect x="47" y="106" width="15" height="55" rx="8" fill="#1A1A2E"/>
+      <ellipse cx="35" cy="162" rx="10" ry="7" fill="#FF3333"/><ellipse cx="55" cy="162" rx="10" ry="7" fill="#FF3333"/>
+    </svg>`,
+    // Doll 5 — bun hair, light blue long shirt
+    `<svg viewBox="0 0 90 180" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="35" rx="18" ry="20" fill="#F0D5BB"/>
+      <ellipse cx="45" cy="22" rx="16" ry="10" fill="#2C1810"/>
+      <ellipse cx="45" cy="14" rx="10" ry="10" fill="#2C1810"/>
+      <circle cx="38" cy="33" r="3" fill="#5C3A1E"/><circle cx="52" cy="33" r="3" fill="#5C3A1E"/>
+      <circle cx="39" cy="32" r="1" fill="white"/><circle cx="53" cy="32" r="1" fill="white"/>
+      <ellipse cx="45" cy="39" rx="1.5" ry="1" fill="#C49A6C"/>
+      <path d="M40 44 Q45 48 50 44" stroke="#C49A6C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="40" y="53" width="10" height="10" rx="3" fill="#F0D5BB"/>
+      <rect x="25" y="62" width="40" height="60" rx="8" fill="#87CEEB"/>
+      <rect x="10" y="63" width="16" height="40" rx="8" fill="#87CEEB"/>
+      <rect x="64" y="63" width="16" height="40" rx="8" fill="#87CEEB"/>
+      <ellipse cx="18" cy="105" rx="8" ry="7" fill="#F0D5BB"/><ellipse cx="72" cy="105" rx="8" ry="7" fill="#F0D5BB"/>
+      <rect x="28" y="120" width="15" height="42" rx="8" fill="#F0D5BB"/>
+      <rect x="47" y="120" width="15" height="42" rx="8" fill="#F0D5BB"/>
+      <ellipse cx="35" cy="163" rx="10" ry="7" fill="#FFE066"/><ellipse cx="55" cy="163" rx="10" ry="7" fill="#FFE066"/>
+    </svg>`
+  ];
+
+  // =====================
+  // GALLERY RENDERING
+  // =====================
+  async function renderGallery() {
+    const loading = document.getElementById('galleryLoading');
+    const empty = document.getElementById('galleryEmpty');
+    const grid = document.getElementById('galleryGrid');
+    const countEl = document.getElementById('galleryCount');
+
+    loading.style.display = 'block';
+    empty.style.display = 'none';
+    grid.style.display = 'none';
+
+    let creations = await loadCreations();
+
+    loading.style.display = 'none';
+
+    if (!creations.length) {
+      empty.style.display = 'block';
+      countEl.textContent = '0 creations';
+      return;
+    }
+
+    // Sort
+    if (currentSortMode === 'newest') creations.sort((a,b) => b.ts - a.ts);
+    else if (currentSortMode === 'oldest') creations.sort((a,b) => a.ts - b.ts);
+    else if (currentSortMode === 'loves') creations.sort((a,b) => (b.loves||0) - (a.loves||0));
+
+    countEl.textContent = `${creations.length} creation${creations.length!==1?'s':''}`;
+    grid.innerHTML = '';
+    grid.style.display = 'grid';
+
+    creations.forEach(c => {
+      const dollIdx = (c.dollIdx && c.dollIdx !== '?') ? Math.min(parseInt(c.dollIdx) - 1, 4) : 0;
+      const dollSvgSmall = DOLL_SVGS[dollIdx] || DOLL_SVGS[0];
+      // Build a mini SVG-wrapped version scaled down for the card
+      const petHtml = c.petEmoji ? `<div style="font-size:1.6rem; position:absolute; bottom:8px; right:8px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1));">${c.petEmoji}</div>` : '';
+      const roomBg = getRoomBgStyle(c.roomKey || 'bedroom');
+
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+      card.style.cursor = 'pointer';
+      card.style.padding = '0';
+      card.style.overflow = 'hidden';
+      card.style.border = '2.5px solid #FFD6EC';
+      card.style.borderRadius = '18px';
+      card.innerHTML = `
+        <button class="gallery-delete" title="Delete" onclick="event.stopPropagation(); deleteCreation('${c.id}')">✕</button>
+        <!-- Scene area -->
+        <div style="position:relative; ${roomBg} padding:10px 10px 6px; display:flex; flex-direction:column; align-items:center; min-height:140px;">
+          <!-- Furniture row -->
+          <div style="display:flex; gap:2px; justify-content:center; font-size:1rem; margin-bottom:2px; flex-wrap:wrap; min-height:20px;">
+            ${(c.furniture||[]).slice(0,4).map(f => `<span>${f.charAt(0)}</span>`).join('')}
+          </div>
+          <!-- Doll SVG scaled small -->
+          <div style="width:60px; height:120px; flex-shrink:0;">
+            ${dollSvgSmall.replace('<svg ', '<svg style="width:60px;height:120px;" ')}
+          </div>
+          ${petHtml}
+        </div>
+        <!-- Card info -->
+        <div style="padding:8px 10px 10px; background:white;">
+          <div style="font-size:0.72rem; font-weight:800; color:#3D1A5E; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.emoji} ${escHtml(c.name)}</div>
+          <div style="font-size:0.58rem; color:#C9B8FF; margin-bottom:4px;">${formatDate(c.ts)} · Doll ${c.dollIdx||'?'}${c.petName ? ' · '+c.petName : ''}</div>
+          <button class="gallery-love-btn" style="font-size:0.7rem;" onclick="event.stopPropagation(); loveCreation('${c.id}', this)">❤️ ${c.loves||0}</button>
+        </div>
+      `;
+      card.addEventListener('click', () => openCreationModal(c.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function getRoomBgStyle(roomKey) {
+    const styles = {
+      bedroom: 'background: linear-gradient(180deg, #FFE6F5 0%, #F8D7EA 100%);',
+      dressing: 'background: linear-gradient(180deg, #F0E6FF 0%, #E0D0F8 100%);',
+      garden: 'background: linear-gradient(180deg, #C8F8D8 0%, #A8ECC0 100%);',
+      kitchen: 'background: linear-gradient(180deg, #FFF8E6 0%, #FFE8B0 100%);',
+      living: 'background: linear-gradient(180deg, #E6F3FF 0%, #C8E4FF 100%);',
+    };
+    return styles[roomKey] || styles.bedroom;
+  }
+
+  function getRoomFloorStyle(roomKey) {
+    const floors = {
+      bedroom: '#F5C8DC', dressing: '#D8C0F0', garden: '#8BC34A',
+      kitchen: '#FFD580', living: '#90CAF9',
+    };
+    return floors[roomKey] || '#F5C8DC';
+  }
+
+  // =====================
+  // CREATION DETAIL MODAL
+  // =====================
+  let currentModalId = null;
+
+  async function openCreationModal(id) {
+    const creations = await loadCreations();
+    const c = creations.find(x => x.id === id);
+    if (!c) return;
+    currentModalId = id;
+
+    document.getElementById('cmEmoji').textContent = c.emoji;
+    document.getElementById('cmName').textContent = c.name;
+    document.getElementById('cmDate').textContent = '📅 ' + new Date(c.ts).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+    document.getElementById('cmOutfit').textContent = c.outfit || 'Custom creation';
+    document.getElementById('cmDollNum').textContent = `Doll ${c.dollIdx || '?'}`;
+    document.getElementById('cmLoves').textContent = c.loves || 0;
+    document.getElementById('cmLoveBtn').textContent = `❤️ ${c.loves || 0}`;
+
+    // Color swatch
+    const colorEl = document.getElementById('cmColor');
+    const swatchHex = c.color || '#FF6EB4';
+    colorEl.innerHTML = `<span class="color-swatch-display" style="background:${swatchHex};"></span>${swatchHex}`;
+
+    // ---- Build the full SCENE ----
+    const dollIdx = (c.dollIdx && c.dollIdx !== '?') ? Math.min(parseInt(c.dollIdx) - 1, 4) : 0;
+    const roomBg = getRoomBgStyle(c.roomKey || 'bedroom');
+    const floorColor = getRoomFloorStyle(c.roomKey || 'bedroom');
+    const roomLabel = c.roomName || 'Bedroom';
+    const furnitureEmojis = (c.furniture || []).slice(0, 6);
+    const petEmoji = c.petEmoji || '';
+    const petName = c.petName || '';
+    const petAccessories = c.petAccessories || '';
+
+    const sceneHtml = `
+      <div style="border-radius:20px; overflow:hidden; box-shadow: 0 8px 30px rgba(255,110,180,0.2); border:2.5px solid #FFD6EC;">
+        <!-- Room background -->
+        <div style="${roomBg} position:relative; padding:16px 12px 0; min-height:260px; display:flex; flex-direction:column; align-items:center;">
+          <!-- Room label -->
+          <div style="position:absolute; top:8px; left:10px; font-size:0.6rem; font-weight:800; background:rgba(255,255,255,0.7); border-radius:999px; padding:2px 8px; color:#3D1A5E;">${c.roomEmoji||'🏠'} ${roomLabel}</div>
+          <!-- Furniture row (top shelf / wall) -->
+          <div style="display:flex; gap:6px; margin-bottom:8px; font-size:1.3rem; background:rgba(255,255,255,0.35); border-radius:12px; padding:4px 10px; flex-wrap:wrap; justify-content:center; min-height:36px;">
+            ${furnitureEmojis.length ? furnitureEmojis.map(f=>`<span title="${f.slice(1)}">${f.charAt(0)}</span>`).join('') : '<span style="font-size:0.6rem;color:#ccc;">No furniture</span>'}
+          </div>
+          <!-- Doll + Pet in room -->
+          <div style="display:flex; align-items:flex-end; gap:12px; justify-content:center;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              ${DOLL_SVGS[dollIdx].replace('<svg ', '<svg style="width:100px;height:200px;filter:drop-shadow(0 6px 16px rgba(255,110,180,0.3));" ')}
+            </div>
+            ${petEmoji ? `
+            <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+              <div style="font-size:2.8rem; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.1)); animation: petBob 2s ease-in-out infinite alternate;">${petEmoji}</div>
+              <div style="font-size:0.6rem; font-weight:800; color:#3D1A5E; background:rgba(255,255,255,0.7); border-radius:999px; padding:1px 6px;">${petName}${petAccessories ? ' · '+petAccessories : ''}</div>
+            </div>` : ''}
+          </div>
+        </div>
+        <!-- Floor strip -->
+        <div style="height:18px; background:${floorColor}; border-top:2px solid rgba(0,0,0,0.06);"></div>
+      </div>
+    `;
+
+    document.getElementById('cmSceneArea').innerHTML = sceneHtml;
+    document.getElementById('creationModal').style.display = 'flex';
+  }
+
+  function closeCreationModal(e) {
+    if (e.target === document.getElementById('creationModal')) {
+      document.getElementById('creationModal').style.display = 'none';
+    }
+  }
+
+  async function loveFromModal() {
+    if (!currentModalId) return;
+    let creations = await loadCreations();
+    const c = creations.find(x => x.id === currentModalId);
+    if (c) {
+      c.loves = (c.loves || 0) + 1;
+      await saveCreations(creations);
+      document.getElementById('cmLoves').textContent = c.loves;
+      const loveBtn = document.getElementById('cmLoveBtn');
+      loveBtn.textContent = `❤️ ${c.loves} Loves`;
+      loveBtn.style.transform = 'scale(1.08)';
+      setTimeout(() => loveBtn.style.transform = '', 300);
+      showToast('❤️ Love given!');
+      renderGallery();
+    }
+  }
+
+  async function deleteFromModal() {
+    if (!currentModalId) return;
+    let creations = await loadCreations();
+    creations = creations.filter(x => x.id !== currentModalId);
+    await saveCreations(creations);
+    document.getElementById('creationModal').style.display = 'none';
+    currentModalId = null;
+    showToast('🗑️ Creation removed!');
+    renderGallery();
+  }
+
+  function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function formatDate(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  }
+
+  async function loveCreation(id, btn) {
+    let creations = await loadCreations();
+    const c = creations.find(x => x.id === id);
+    if (c) {
+      c.loves = (c.loves || 0) + 1;
+      await saveCreations(creations);
+      btn.textContent = `❤️ ${c.loves}`;
+      btn.style.transform = 'scale(1.4)';
+      setTimeout(() => btn.style.transform = '', 300);
+    }
+  }
+
+  async function deleteCreation(id) {
+    let creations = await loadCreations();
+    creations = creations.filter(x => x.id !== id);
+    await saveCreations(creations);
+    showToast('🗑️ Creation removed!');
+    renderGallery();
+  }
+
+  function sortGallery(mode) {
+    currentSortMode = mode;
+    document.querySelectorAll('#section-gallery .room-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sort-' + mode).classList.add('active');
+    renderGallery();
+  }
+
+  // =====================
+  // SHARE MODAL
+  // =====================
+  function openShareModal() {
+    document.getElementById('shareNameInput').value = '';
+    document.getElementById('shareModal').style.display = 'flex';
+    document.getElementById('shareNameInput').focus();
+  }
+
+  function closeShareModal() {
+    document.getElementById('shareModal').style.display = 'none';
+  }
+
+  function selectEmoji(el, emoji) {
+    document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedShareEmoji = emoji;
+  }
+
+  async function saveToHotYellow() {
+    const nameInput = document.getElementById('shareNameInput');
+    const name = nameInput.value.trim() || 'My Doll';
+
+    // Outfit
+    const selectedClothes = Array.from(document.querySelectorAll('.cloth-item.selected'))
+      .map(el => el.querySelector('span')?.textContent).filter(Boolean).slice(0,5).join(', ');
+    const selectedHair = document.querySelector('.hair-btn.selected span')?.textContent || '';
+    const outfitDesc = [selectedClothes, selectedHair].filter(Boolean).join(' · ') || 'Custom look';
+
+    // Pet
+    const selectedPetBtn = document.querySelector('.pet-btn.selected');
+    const petEmoji = selectedPetBtn ? selectedPetBtn.textContent.replace(selectedPetBtn.querySelector('span')?.textContent||'','').trim() : '';
+    const petName = selectedPetBtn?.querySelector('span')?.textContent || '';
+    const petAccessories = Array.from(document.querySelectorAll('#section-pets .cloth-item.selected'))
+      .map(el => el.querySelector('span')?.textContent).filter(Boolean).join(', ');
+
+    // House - active room + furniture
+    const activeRoomTab = document.querySelector('#section-house .room-tab.active');
+    const activeRoomName = activeRoomTab ? activeRoomTab.textContent.trim() : 'Bedroom';
+    // figure out active room key
+    const roomKeys = ['bedroom','dressing','garden','kitchen','living'];
+    let activeRoomKey = 'bedroom';
+    const roomEl = document.querySelector('[id^="room-"]:not([style*="none"])');
+    if (roomEl) activeRoomKey = roomEl.id.replace('room-','');
+    // room emojis for display
+    const roomEmojiMap = { bedroom:'🛏️', dressing:'👗', garden:'🌸', kitchen:'🍳', living:'🛋️' };
+    const roomEmoji = roomEmojiMap[activeRoomKey] || '🏠';
+    // collect furniture items placed (we track placed items globally)
+    const furnitureList = window._placedFurniture || [];
+
+    const creation = {
+      id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+      name,
+      emoji: selectedShareEmoji,
+      outfit: outfitDesc,
+      dollIdx: selectedDoll >= 0 ? selectedDoll + 1 : '?',
+      skinColor: document.querySelector('.skin-btn.selected')?.style.background || '#F5CBA7',
+      color: selectedColor,
+      // Pet data
+      petEmoji,
+      petName,
+      petAccessories,
+      // House data
+      roomName: activeRoomName,
+      roomKey: activeRoomKey,
+      roomEmoji,
+      furniture: furnitureList.slice(0, 8),
+      ts: Date.now(),
+      loves: 0
+    };
+
+    let creations = await loadCreations();
+    creations.unshift(creation);
+    await saveCreations(creations);
+
+    closeShareModal();
+    showToast(`🔥 "${name}" is now on Hot Yellow!`);
+    if (document.getElementById('section-gallery').classList.contains('active')) {
+      renderGallery();
+    }
+  }
+
+  // =====================
+  // DOLL & UI FUNCTIONS
+  // =====================
+  function selectDoll(idx) {
+    document.querySelectorAll('.doll-wrap').forEach((d,i) => d.classList.toggle('selected', i === idx));
+    selectedDoll = idx;
+    showToast(`✨ Doll ${idx+1} selected! Start styling!`);
+  }
+
+  function selectSkin(el, color) {
+    document.querySelectorAll('.skin-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    showToast('🎨 Skin tone updated!');
+  }
+
+  function toggleCloth(el) {
+    el.classList.toggle('selected');
+    showToast(el.classList.contains('selected') ? '✅ Added to outfit!' : '🗑️ Removed!');
+  }
+
+  function toggleMakeup(el) {
+    el.classList.toggle('active');
+    showToast(el.classList.contains('active') ? '💄 Makeup applied!' : '✨ Makeup removed!');
+  }
+
+  let tapTimer = null;
+  function pickColor(el, color) {
+    if (tapTimer) {
+      clearTimeout(tapTimer);
+      tapTimer = null;
+      showShades(color);
+      return;
+    }
+    tapTimer = setTimeout(() => {
+      tapTimer = null;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedColor = color;
+    }, 250);
+  }
+
+  function showShades(baseColor) {
+    const shades = shadeMap[baseColor] || [baseColor];
+    const row = document.getElementById('shadesRow');
+    if (!row) return;
+    row.innerHTML = '';
+    shades.forEach(s => {
+      const d = document.createElement('div');
+      d.className = 'shade-dot';
+      d.style.background = s;
+      d.onclick = () => { selectedColor = s; showToast('✨ Shade selected!'); };
+      row.appendChild(d);
+    });
+  }
+
+  function searchColor(val) {
+    const lower = val.toLowerCase().trim();
+    if (!lower) return;
+    const match = colorNameMap[lower];
+    if (match) { selectedColor = match; showToast(`🎨 ${val} selected!`); }
+  }
+
+  function switchSection(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+    if (name === 'gallery') renderGallery();
+  }
+
+  function switchRoom(el, room) {
+    document.querySelectorAll('.room-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('[id^="room-"]').forEach(r => r.style.display='none');
+    const el2 = document.getElementById('room-' + room);
+    if (el2) el2.style.display='grid';
+  }
+
+  function selectHair(el) {
+    document.querySelectorAll('.hair-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    showToast('💇 Hairstyle applied!');
+  }
+
+  function selectPet(el) {
+    document.querySelectorAll('.pet-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    showToast('🐾 Pet selected!');
+  }
+
+  // Track placed furniture
+  window._placedFurniture = [];
+  function placeFurniture(emoji, name) {
+    if (!window._placedFurniture.includes(emoji + name)) {
+      window._placedFurniture.push(emoji + name);
+      if (window._placedFurniture.length > 12) window._placedFurniture.shift();
+    }
+    showToast(emoji + ' ' + name + ' added!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('shareModal').addEventListener('click', function(e) {
+    if (e.target === this) closeShareModal();
+  });
+
+  // Enter key submits share
+  document.getElementById('shareNameInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') saveToHotYellow();
+  });
+
+  // Entry animation
+  document.querySelectorAll('.doll-wrap').forEach((d,i) => {
+    d.style.opacity = '0';
+    d.style.transform = 'translateY(30px)';
+    setTimeout(() => {
+      d.style.transition = 'opacity 0.5s, transform 0.5s';
+      d.style.opacity = '1';
+      d.style.transform = 'translateY(0)';
+    }, 200 + i * 120);
+  });
+</script>
+
+</body>
+</html>
